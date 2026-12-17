@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root {
+  height: 100%;
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background-color: rgba(100, 100, 100, 0.4);
+  border-radius: 9999px;
+}
+
+@keyframes bounce-dot {
+  0%, 80%, 100% { transform: translateY(0); opacity: 0.5; }
+  40% { transform: translateY(-4px); opacity: 1; }
+}
+.typing-dot {
+  animation: bounce-dot 1.2s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+html { scroll-behavior: smooth; }
+
+/* ---------- WhatsApp-style chat wallpaper (subtle doodle pattern) ---------- */
+.wa-wallpaper {
+  background-color: #efeae2;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23000' stroke-opacity='.045' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='22' cy='24' r='7'/%3E%3Cpath d='M78 18l10 10m0-10L78 28'/%3E%3Cpath d='M20 82q6-12 12 0t12 0'/%3E%3Crect x='80' y='76' width='16' height='12' rx='3'/%3E%3Cpath d='M52 52l5 9 9-5-4 10'/%3E%3Ccircle cx='104' cy='50' r='3'/%3E%3C/g%3E%3C/svg%3E");
+}
+.dark .wa-wallpaper {
+  background-color: #0b141a;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23fff' stroke-opacity='.035' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='22' cy='24' r='7'/%3E%3Cpath d='M78 18l10 10m0-10L78 28'/%3E%3Cpath d='M20 82q6-12 12 0t12 0'/%3E%3Crect x='80' y='76' width='16' height='12' rx='3'/%3E%3Cpath d='M52 52l5 9 9-5-4 10'/%3E%3Ccircle cx='104' cy='50' r='3'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Message bubble tails */
+.bubble-tail-out, .bubble-tail-in { position: relative; }
+.bubble-tail-out::after, .bubble-tail-in::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 8px;
+  height: 13px;
+}
+.bubble-tail-out::after {
+  right: -7px;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+  color: #d9fdd3;
+}
+.dark .bubble-tail-out::after { color: #005c4b; }
+.bubble-tail-in::after {
+  left: -7px;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+  color: #ffffff;
+}
+.dark .bubble-tail-in::after { color: #202c33; }
+
+/* Animated stickers */
+@keyframes sticker-wiggle { 0%,100% { transform: rotate(-8deg); } 50% { transform: rotate(8deg); } }
+@keyframes sticker-pop { 0%,100% { transform: scale(1); } 50% { transform: scale(1.15); } }
+@keyframes sticker-hop { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes sticker-spin { to { transform: rotate(360deg); } }
+.sticker-wiggle { animation: sticker-wiggle 1.4s ease-in-out infinite; }
+.sticker-pop { animation: sticker-pop 1.6s ease-in-out infinite; }
+.sticker-hop { animation: sticker-hop 1.2s ease-in-out infinite; }
+.sticker-spin { animation: sticker-spin 6s linear infinite; }

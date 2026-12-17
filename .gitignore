@@ -1,0 +1,8 @@
+# dependencies and build output must never be committed
+node_modules
+dist
+.vercel
+.DS_Store
+.env
+.env.*
+*.log
